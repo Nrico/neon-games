@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Install Neon Arcade, Neon Miami or Neon Space on a LOLIN S3 Mini Pro from your browser.">
+<title>Neon game installer</title>
+<!-- Flashing code: Espressif esptool-js and esp-flasher-stub (Apache-2.0), pako (MIT and Zlib), atob-lite (MIT). See licenses.txt. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath fill='%233a12a0' d='M0 0h7v7H0z'/%3E%3Cpath fill='%2300f0ff' d='M1 1h1v5H1zM5 1h1v5H5zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4z'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>Put a Neon collection on your LOLIN S3 Mini Pro</h1>
+  <p>Pick one, plug in the board, press Install. Best scores and settings on the board are kept.</p>
+</header>
+<main>
+  <div id="shelf" role="radiogroup" aria-label="Collection"></div>
+  <section id="dock" aria-label="Install">
+    <div id="say" aria-live="polite"><h2 id="head"></h2><p id="text"></p></div>
+    <div id="act"></div>
+    <div id="bar" role="progressbar" aria-label="Install progress" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+  </section>
+  <section id="help">
+    <div>
+      <h2>On the board</h2>
+      <p>L and R choose a game from the menu and OK starts it. <span id="pause"></span></p>
+    </div>
+    <div>
+      <h2>If the board isn’t found</h2>
+      <p>Try another USB cable, since some only carry power. Close any other program that is talking to the board.</p>
+      <p>Still nothing? Unplug it, hold L while you plug it back in, then let go and press Install. After installing this way, unplug it and plug it in again to start the games.</p>
+    </div>
+    <div>
+      <h2>Which board</h2>
+      <p>These games are for the LOLIN S3 Mini Pro with the ST7789 screen. Some were made with a GC9A01 screen, and the picture won’t show properly on those.</p>
+      <p><a href="https://github.com/Nrico/neon-games">Where to buy one, how it works and the source code</a></p>
+    </div>
+  </section>
+</main>
+<script>/*ESPTOOL*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
