@@ -2,6 +2,8 @@
 
 Seventeen tiny games for a board the size of a postage stamp. You can put them on yours from a web page, with nothing to install on your computer.
 
+<img src="promo/neon-games.gif" width="560" alt="A one-inch board with a small screen playing a series of pixel-art games, ending with all 17 games playing at once">
+
 ### [Open the installer](https://nrico.github.io/neon-games/)
 
 Works in Chrome or Edge on a computer. Safari, Firefox and phones can't talk to USB boards.
@@ -107,6 +109,7 @@ python3 installer/build.py --compile
 | `installer/` | The installer page's source, and the script that packs the games into it |
 | `docs/` | The finished page, served by GitHub Pages |
 | `images/` | The pictures in this README, and the script that draws them |
+| `promo/` | The animated GIF, and the scripts that record the games and build it |
 
 ## License
 

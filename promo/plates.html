@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style><body><script src="../images/src/art.js"></script><script>
+// The still parts of the GIF: ?p=board, 0, 1, 2 (one per collection) or end
+const C = [
+  { n: 'NEON ARCADE', bg: '#3a12a0', fg: '#fff', top: '#00f0ff', under: '#ff2bd6', g: ['Neon Run', 'Neon Hop', 'Neon Stack', 'Orbit', 'Sky Drop', 'Neon Breaker', 'Neon Pinball'] },
+  { n: 'NEON MIAMI', bg: '#ff6f5e', fg: '#2b0a33', top: '#fff4bf', under: '#b3135f', g: ['Ocean Drive', 'Dirt Bike', 'Speedboat', 'Fan Boat', 'Jet Ski', 'Big Catch'] },
+  { n: 'NEON SPACE', bg: '#08213f', fg: '#fff', top: '#b9ff45', under: '#0092c2', g: ['Lunar Lander', 'Star Battle', 'Moon Buggy', 'Star Hopper'] }];
+const K = 384 / 152, BX = 522 - 51 * K, BY = 382 - 98 * K;
+const T = (x, y, s, z, f, o = '') => `<text x="${x}" y="${y}" font-size="${z}" fill="${f}" ${FONT} ${o}>${s}</text>`;
+function pix(s, x, y, z, c) {
+  const at = (dx, col) => { let d = ''; [...s].forEach((ch, i) => { for (let a = 0; a < 5; a++) for (let b = 0; b < 7; b++) if (GLYPHS[(ch.charCodeAt(0) - 32) * 5 + a] >> b & 1) d += `M${x + (i * 6 + a) * z + dx} ${y + b * z + dx}h${z}v${z}h${-z}z`; }); return `<path d="${d}" fill="${col}" shape-rendering="crispEdges"/>`; };
+  return at(Math.round(z * .5), c.under) + at(0, c.top);
+}
+const P = {
+  board: () => `<g transform="translate(${BX} ${BY}) scale(${K})">${board()}</g>`,
+  act: (c, on) => `<rect width="1080" height="1080" fill="${c.bg}"/>` + pix(c.n, Math.round((1080 - (c.n.length * 6 - 1) * 13) / 2), 20, 13, c)
+    + c.g.map((g, i) => T(44, 412 + i * 62, g, 42, c.fg, i === on ? 'font-weight="800"' : 'font-weight="500" opacity=".5"')).join('')
+    + `<path d="M${BX} 1036v24M${BX + 254 * K} 1036v24M${BX} 1048H${BX + 127 * K - 62}M${BX + 127 * K + 62} 1048H${BX + 254 * K}" stroke="${c.fg}" stroke-width="3" fill="none"/>` + T(BX + 127 * K, 1059, '1 inch', 32, c.fg, 'text-anchor="middle" font-weight="700"'),
+  end: () => `<rect width="1080" height="1080" fill="#f1effa"/>` + T(540, 134, '17 games for a 1-inch board', 68, INK, 'text-anchor="middle" font-weight="800" letter-spacing="-1"')
+    + C.map((c, i) => `<rect y="${200 + i * 176}" width="1080" height="176" fill="${c.bg}"/>`).join('')
+    + T(540, 846, 'Free. Install them from your browser at', 42, INK, 'text-anchor="middle" font-weight="500"')
+    + T(540, 938, 'nrico.github.io/neon-games', 64, '#3a12a0', 'text-anchor="middle" font-weight="800"')
+    + T(540, 1016, 'For the LOLIN S3 Mini Pro', 36, INK, 'text-anchor="middle" font-weight="500"'),
+};
+const q = new URLSearchParams(location.search), p = q.get('p');
+document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080">${P[p] ? P[p]() : P.act(C[p], +q.get('on'))}</svg>`;
+</script>
