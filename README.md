@@ -37,8 +37,8 @@ The LOLIN S3 Mini Pro has an ESP32-S3 chip (ESP32-S3FH4R2) with 4 MB of flash an
 
 ### Where to buy one
 
-> [!IMPORTANT]
-> The board is sold with one of two screens, **ST7789** or **GC9A01**, and they look alike. The installer is for the **ST7789** version. On a GC9A01 board the picture won't show properly. Ask the seller which one they ship before you order.
+> [!NOTE]
+> The board is sold with more than one kind of screen, and they look alike. The kind these games were made on is recognized and starts by itself. On any other, the first start shows test cards: press any button on the board while the card has **no red edge**. Only the first kind has been tried on a real board, so if none of the cards looks right, please open an issue.
 
 | Seller | Screen |
 |---|---|
@@ -47,8 +47,6 @@ The LOLIN S3 Mini Pro has an ESP32-S3 chip (ESP32-S3FH4R2) with 4 MB of flash an
 | [HiTechChain](https://hitechchain.se/en/startsida/s3-mini-pro-v100-lolin-wifi-bluetooth-iot-board-based-esp32-s3fh4r2-tft-imu), Sweden | Listed as GC9A01 when checked in December 2026 |
 
 These links are for convenience. Nobody here earns anything from them.
-
-Already have a GC9A01 board? You can [build the games yourself](#build-from-source) with `-e gc9a01`. That version compiles from the same code but hasn't been tried on a real board, so please open an issue and say how it went.
 
 ## Put a game on your board
 
@@ -66,7 +64,7 @@ Installing replaces whatever is on the board now, including the MicroPython it s
 
 <img src="images/step3.png" width="560" alt="The browser's list of boards with USB JTAG/serial debug unit selected">
 
-**4. Play.** It takes a few seconds, then the board restarts into the game menu. L and R choose a game and OK starts it.
+**4. Play.** It takes a few seconds, then the board restarts into the game menu. If it shows a test card first, press any button on the board while the card has no red edge. L and R choose a game and OK starts it.
 
 <img src="images/step4.png" width="560" alt="Three boards running Neon Arcade, Neon Miami and Neon Space">
 
@@ -78,7 +76,7 @@ Installing replaces whatever is on the board now, including the MicroPython it s
 | "Another program is using the board" | Close any serial monitor, Arduino window or other tab connected to it. |
 | The install stopped partway | Press Try again. An unfinished install can't harm the board. |
 | The screen stays dark afterwards | Unplug the board and plug it back in. |
-| The colors or picture look wrong | You probably have the GC9A01 screen. See [Where to buy one](#where-to-buy-one). |
+| You picked the wrong test card, or the screen is black or scrambled | The wrong screen was chosen. Hold the **right button** while you plug the board in, then press any button when the card has no red edge. |
 
 ### What the installer does
 
@@ -92,7 +90,7 @@ You need [PlatformIO](https://platformio.org/install/cli). With the board plugge
 
 ```bash
 cd games/space        # or arcade, miami
-pio run -t upload     # add -e gc9a01 for the other screen
+pio run -t upload
 ```
 
 The game code doesn't depend on the hardware, so on a Mac `games/miami/host/build.sh` and `games/space/host/build.sh` play the games without a board and save screenshots.

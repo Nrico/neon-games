@@ -5,6 +5,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <Preferences.h>
+#include "screen_choice.h"
 #include <TFT_eSPI.h>
 #include "render.h"
 #include "hop_render.h"
@@ -27,6 +28,16 @@ constexpr uint32_t LONG_PRESS_MS = 900, DOUBLE_TAP_MS = 230, QUIT_HOLD_MS = 1000
 TFT_eSPI tft;
 Preferences prefs;
 static uint16_t fb[128 * 128];
+
+// ---------------------------------------------------------------- screen
+static void startPlain() { tft.init(); tft.setRotation(DISPLAY_ROTATION); tft.setSwapBytes(true); }
+static void screenCommand(uint8_t c, const uint8_t *d, size_t n) { tft.writecommand(c); while (n--) tft.writedata(*d++); }
+static void pushFrame() {
+  // Both kinds are started unmirrored, so only the window differs (TFT_eSPI keeps its own offsets private)
+  uint8_t x = screen::winX, y = screen::winY, col[4] = {0, x, 0, uint8_t(x + 127)}, row[4] = {0, y, 0, uint8_t(y + 127)};
+  screenCommand(0x2A, col, 4); screenCommand(0x2B, row, 4); screenCommand(0x2C, nullptr, 0);
+  tft.pushColors(fb, 128 * 128, true);
+}
 gfx::Canvas canvas(fb);
 nr::Game game;
 nr::Renderer renderer;
@@ -317,10 +328,9 @@ void setup() {
   digitalWrite(PIN_RGB_PWR, HIGH);
   neopixelWrite(PIN_RGB, 0, 0, 0);
 
-  tft.init();
-  tft.setRotation(DISPLAY_ROTATION);
-  tft.setSwapBytes(true);
-  tft.fillScreen(TFT_BLACK);
+  bool known = screen::readId() == screen::KNOWN_ID;
+  startPlain();   // sets up the SPI bus, whichever screen it is
+  screen::begin(known, fb, startPlain, screenCommand, pushFrame);
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setClock(400000);
@@ -539,7 +549,7 @@ void loop() {
     menuUi.draw(canvas, bestStr, game.tiltOn, game.imuOK, motion.calibrated);
   }
   uint32_t t1 = micros();
-  tft.pushImage(0, 0, 128, 128, fb);
+  pushFrame();
   uint32_t t2 = micros();
   renderUs += t1 - t0; pushUs += t2 - t1;
   ++frames; ++fpsFrames;

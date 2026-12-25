@@ -113,7 +113,7 @@ PlatformIO, from this folder:
 pio run -t upload
 ```
 
-- The default build is for the ST7789 panel, tested on hardware. Boards with the GC9A01 panel use `-e gc9a01`, which is untested.
+- One build handles the kinds of screen the board is sold with. If yours isn't recognized, the first start shows test cards to choose from; hold the right button while plugging in to choose again.
 - PlatformIO finds the board by itself. With several boards plugged in, add `--upload-port`.
 - TFT_eSPI comes from the Wemos fork, pinned by commit and configured entirely through `build_flags`. No editing of library files is needed.
 
