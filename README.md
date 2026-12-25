@@ -109,7 +109,7 @@ python3 installer/build.py --compile
 | `installer/` | The installer page's source, and the script that packs the games into it |
 | `docs/` | The finished page, served by GitHub Pages |
 | `images/` | The pictures in this README, and the script that draws them |
-| `promo/` | The animated GIF, and the scripts that record the games and build it |
+| `promo/` | The animated GIF, a [25-second video with music](promo/neon-games.mp4), and the scripts that record the games and build both |
 
 ## License
 

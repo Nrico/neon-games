@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Build neon-games.gif from recorded gameplay. Usage: make_gif.py RECORDINGS_DIR OUT.gif
 Needs Google Chrome, numpy and Pillow. rec_*.cpp make the recordings."""
-import io, pathlib, re, subprocess, sys, tempfile
+import io, pathlib, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, GifImagePlugin
-HERE = pathlib.Path(__file__).resolve().parent
+from plates import plate
 REC, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SX, SY, Z, WIPE, END = 522, 382, 3, 5, 72
 # collection, position in its list, recording, first frame, length (20 frames = 1 second)
 CLIPS = [(0, 0, "run", 388, 22), (0, 3, "orbit", 458, 18), (0, 5, "breaker", 296, 22),
@@ -16,18 +15,6 @@ CLIPS = [(0, 0, "run", 388, 22), (0, 3, "orbit", 458, 18), (0, 5, "breaker", 296
 GRID = [[("run", 400), ("hop", 190), ("stack", 300), ("orbit", 440), ("drop", 95), ("breaker", 268), ("pinball", 645)],
         [("drive", 250), ("dirt", 225), ("boat", 540), ("fan", 240), ("jet", 280), ("fish", 330)],
         [("lander", 435), ("battle", 660), ("buggy", 285), ("hopper", 118)]]
-
-def plate(query):
-    font = re.findall(r"0x[0-9A-Fa-f]{2}", (HERE / "../games/space/src/font5x7.h").read_text())[32 * 5:96 * 5]
-    page = HERE / f".plate-{abs(hash(query))}.html"
-    page.write_text((HERE / "plates.html").read_text().replace("// The still", f"const GLYPHS=[{','.join(font)}];\n// The still", 1))
-    try:
-        with tempfile.TemporaryDirectory() as t:
-            subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--allow-file-access-from-files", "--default-background-color=00000000",
-                            f"--user-data-dir={t}", "--window-size=1080,1080", "--force-device-scale-factor=1", f"--screenshot={t}/o.png", page.as_uri() + query], check=True, capture_output=True)
-            return np.array(Image.open(f"{t}/o.png").convert("RGBA"))
-    finally:
-        page.unlink()
 
 def clip(name):
     a = np.fromfile(REC / f"{name}.raw", "<u2").reshape(-1, 128, 128)

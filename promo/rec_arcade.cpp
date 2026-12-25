@@ -1,4 +1,4 @@
-// Records NEON ARCADE gameplay: 128x128 RGB565 frames, 20 a second. Usage: rec OUTDIR
+// Records NEON ARCADE gameplay: 128x128 RGB565 frames, 20 a second. Usage: rec OUTDIR [every]
 #include <cstdio>
 #include <string>
 #include "../games/arcade/src/render.h"
@@ -8,14 +8,15 @@
 #include "../games/arcade/src/drop.h"
 #include "../games/arcade/src/breaker.h"
 #include "../games/arcade/src/pinball.h"
+static int every = 3;   // keep every 3rd frame (20 a second); 1 keeps all 60
 static uint16_t fb[128 * 128]; static std::string out; static const float dt = 1 / 60.f;
 template <class F, class D> static void rec(const char *n, float secs, F step, D draw) {
   FILE *f = fopen((out + "/" + n + ".raw").c_str(), "wb");
-  for (int i = 0; i < secs * 60; ++i) { step(i * dt); if (i % 3 == 0) { draw(); fwrite(fb, 2, 128 * 128, f); } }
+  for (int i = 0; i < secs * 60; ++i) { step(i * dt); if (i % every == 0) { draw(); fwrite(fb, 2, 128 * 128, f); } }
   fclose(f);
 }
-int main(int, char **v) {
-  out = v[1]; gfx::Canvas c(fb);
+int main(int n, char **v) {
+  out = v[1]; if (n > 2) every = std::stoi(v[2]); gfx::Canvas c(fb);
   { static nr::Game g; static nr::Renderer r; g.imuOK = true; g.best = 4210; bool go = false;
     rec("run", 45, [&](float t) { nr::Input in; if (!go && t > .5f) { in.ok = true; go = true; } else if (g.state == nr::PLAY) { in = g.autopilot(); in.boost = in.boost || fmodf(t, 6) < 1; if (g.air && !g.trick && g.flips < 2 && g.vy > -200) in.ok = g.fromRamp; } g.update(dt, in); }, [&] { r.draw(c, g); }); }
   { static hop::Game g; static hop::Renderer r; g.start(); rec("hop", 40, [&](float) { g.autopilot(dt); g.update(dt, hop::NONE, false, false, false, false); if (g.state == hop::RESULTS && g.stateT > 1) g.start(); }, [&] { r.draw(c, g); }); }
